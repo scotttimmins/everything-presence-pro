@@ -1,7 +1,7 @@
 esphome:
   project:
     name: EverythingSmartTechnology.Everything Presence Pro
-    version: "1.3.3"
+    version: "1.4.0"
   on_boot:
     - priority: 375
       then:
@@ -267,7 +267,7 @@ binary_sensor:
 light:
   - platform: esp32_rmt_led_strip
     id: led_rgb
-    rgb_order: GRB
+    channel_colors: GRB
     pin:
       number: GPIO2
       ignore_strapping_warning: true
@@ -1071,7 +1071,7 @@ number:
     icon: "mdi:thermometer"
     entity_category: config
     on_value:
-      - lambda: 'id(shtc3_sensor).update();'
+      - lambda: 'if (App.is_setup_complete()) id(shtc3_sensor).update();'
 
   - platform: template
     name: "Humidity Calibration"
@@ -1088,7 +1088,7 @@ number:
     icon: "mdi:water-percent"
     entity_category: config
     on_value:
-      - lambda: 'id(shtc3_sensor).update();'
+      - lambda: 'if (App.is_setup_complete()) id(shtc3_sensor).update();'
 
   - platform: template
     name: "Illuminance Calibration"
